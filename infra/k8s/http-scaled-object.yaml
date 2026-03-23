@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: fearless-shalini-6092abcbc9-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-dd73e3-coll-a1f485726a144c5e80d365c3d213aee6/ # e.g. /infallible-naveen-... fearless-shalini-6092abcbc9/
+  scaleTargetRef:
+    name: fearless-shalini-6092abcbc9-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: fearless-shalini-6092abcbc9-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
